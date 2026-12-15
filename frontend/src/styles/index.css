@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Google Sans", "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-subtle: var(--bg-subtle);
+  --color-inverse: var(--bg-inverse);
+
+  --color-ink: var(--text-ink);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+  --color-inverse-ink: var(--text-inverse-ink);
+
+  --color-hairline: var(--border-hairline);
+  --color-strong: var(--border-strong);
+
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-live: var(--status-live);
+}
+
+/* Dark Mode — Primary / Default Theme (Nordic Obsidian & Azure Cobalt) */
+:root,
+:root.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #08090c;
+  --bg-surface: #0f1219;
+  --bg-elevated: #151a24;
+  --bg-subtle: #1c2230;
+  --bg-inverse: #f8fafc;
+
+  --text-ink: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-faint: #64748b;
+  --text-inverse-ink: #090d16;
+
+  --border-hairline: rgba(148, 163, 184, 0.13);
+  --border-strong: rgba(148, 163, 184, 0.28);
+
+  --accent: #5b95ff;
+  --accent-ink: #060b16;
+  --accent-soft: rgba(91, 149, 255, 0.14);
+  --status-live: #10b981;
+
+  --dot-color: rgba(148, 163, 184, 0.11);
+  --spotlight-color: rgba(91, 149, 255, 0.14);
+  --glass-bg: rgba(15, 18, 25, 0.8);
+  --shadow-card: 0 1px 0 0 rgba(255, 255, 255, 0.04) inset, 0 20px 40px -24px rgba(0, 0, 0, 0.65);
+}
+
+/* Light Mode — Crisp Studio Snow & Royal Cobalt */
+:root.light,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f1f5f9;
+  --bg-subtle: #e2e8f0;
+  --bg-inverse: #0b0f19;
+
+  --text-ink: #0b0f19;
+  --text-muted: #475569;
+  --text-faint: #64748b;
+  --text-inverse-ink: #f8fafc;
+
+  --border-hairline: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.18);
+
+  --accent: #2563eb;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(37, 99, 235, 0.09);
+  --status-live: #059669;
+
+  --dot-color: rgba(15, 23, 42, 0.08);
+  --spotlight-color: rgba(37, 99, 235, 0.09);
+  --glass-bg: rgba(255, 255, 255, 0.86);
+  --shadow-card: 0 1px 0 0 rgba(255, 255, 255, 0.9) inset, 0 18px 36px -22px rgba(15, 23, 42, 0.1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+    overflow-x: clip;
+    transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Architectural dot-matrix texture (inspired by editorial studios) */
+.bg-dot-grid {
+  background-image: radial-gradient(circle, var(--dot-color) 1px, transparent 1.25px);
+  background-size: 22px 22px;
+}
+
+.bg-glass-nav {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.card-editorial {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.3s ease, background-color 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-editorial:hover {
+  border-color: var(--border-strong);
+}
+
+/* Editorial serif italic display highlight */
+.editorial-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Subtle shiny text sweep (React Bits inspired) */
+@keyframes shimmer-sweep {
+  0% {
+    background-position: 180% 0;
+  }
+  100% {
+    background-position: -80% 0;
+  }
+}
+
+.shiny-text {
+  background-image: linear-gradient(
+    115deg,
+    var(--text-muted) 0%,
+    var(--text-muted) 38%,
+    var(--text-ink) 50%,
+    var(--text-muted) 62%,
+    var(--text-muted) 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-sweep 5.5s linear infinite;
+}
+
+/* Continuous GPU marquee (pauses smoothly on hover) */
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.marquee-viewport:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Live availability beacon */
+@keyframes beacon-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.animate-beacon {
+  animation: beacon-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Subtle orbital rotation for studio stack emblem */
+@keyframes orbit-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbit-slow 24s linear infinite;
+}
+
+/* Self-drawing SVG path */
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: 320;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-draw-line {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 0;
+  animation: draw-line 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Custom desktop cursor hides default pointer only when enabled */
+@media (pointer: fine) {
+  .custom-cursor-active,
+  .custom-cursor-active a,
+  .custom-cursor-active button {
+    cursor: none !important;
+  }
+}
+
+/* Accessibility: Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track,
+  .shiny-text,
+  .animate-beacon,
+  .animate-orbit-slow,
+  .animate-draw-line {
+    animation: none !important;
+  }
+  .shiny-text {
+    color: var(--text-muted);
+    background: none;
+  }
+}
