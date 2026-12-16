@@ -18,7 +18,7 @@ export default function AboutPreview() {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-5">
               <SectionHeader
-                index="03"
+                index="04"
                 eyebrow="About Me"
                 title="Bridging taste"
                 serifAccent="& engineering."
@@ -67,7 +67,7 @@ export default function AboutPreview() {
                 ) : (
                   <SpotlightCard className="h-full bg-elevated p-6">
                     <div className="flex h-full flex-col justify-between">
-                      <span className="h-2 w-2 rounded-full bg-accent/80" aria-hidden="true" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-accent ring-4 ring-accent/25" aria-hidden="true" />
                       <div className="mt-8">
                         <div className="text-4xl font-semibold tracking-[-0.04em] text-ink sm:text-5xl">
                           {stat.value}
@@ -86,7 +86,9 @@ export default function AboutPreview() {
           <div className="mt-8 grid grid-cols-1 gap-4 border-t border-hairline pt-8 md:grid-cols-3">
             {PROFILE.philosophy.map((item) => (
               <div key={item.index} className={cn('space-y-2')}>
-                <span className="font-mono text-xs text-accent">{item.index}</span>
+                <span className="inline-flex rounded-full bg-accent px-2.5 py-0.5 font-mono text-[11px] font-semibold text-accent-ink">
+                  {item.index}
+                </span>
                 <h3 className="text-base font-medium text-ink">{item.title}</h3>
                 <p className="text-xs leading-relaxed text-muted sm:text-sm">{item.description}</p>
               </div>

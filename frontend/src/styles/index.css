@@ -20,67 +20,84 @@
 
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
   --color-accent-soft: var(--accent-soft);
   --color-live: var(--status-live);
 }
 
-/* Dark Mode — Primary / Default Theme (Nordic Obsidian & Azure Cobalt) */
+/* Light Mode — Primary / Default Theme (#F4F7F2 + #0D0F0C + #C5F43B) */
 :root,
-:root.dark,
-[data-theme="dark"] {
-  color-scheme: dark;
-  --bg-canvas: #08090c;
-  --bg-surface: #0f1219;
-  --bg-elevated: #151a24;
-  --bg-subtle: #1c2230;
-  --bg-inverse: #f8fafc;
-
-  --text-ink: #f8fafc;
-  --text-muted: #94a3b8;
-  --text-faint: #64748b;
-  --text-inverse-ink: #090d16;
-
-  --border-hairline: rgba(148, 163, 184, 0.13);
-  --border-strong: rgba(148, 163, 184, 0.28);
-
-  --accent: #5b95ff;
-  --accent-ink: #060b16;
-  --accent-soft: rgba(91, 149, 255, 0.14);
-  --status-live: #10b981;
-
-  --dot-color: rgba(148, 163, 184, 0.11);
-  --spotlight-color: rgba(91, 149, 255, 0.14);
-  --glass-bg: rgba(15, 18, 25, 0.8);
-  --shadow-card: 0 1px 0 0 rgba(255, 255, 255, 0.04) inset, 0 20px 40px -24px rgba(0, 0, 0, 0.65);
-}
-
-/* Light Mode — Crisp Studio Snow & Royal Cobalt */
 :root.light,
 [data-theme="light"] {
   color-scheme: light;
-  --bg-canvas: #f8fafc;
+  --bg-canvas: #f4f7f2;
   --bg-surface: #ffffff;
-  --bg-elevated: #f1f5f9;
-  --bg-subtle: #e2e8f0;
-  --bg-inverse: #0b0f19;
+  --bg-elevated: #edf1ea;
+  --bg-subtle: #e2e8dd;
+  --bg-inverse: #0d0f0c;
 
-  --text-ink: #0b0f19;
-  --text-muted: #475569;
-  --text-faint: #64748b;
-  --text-inverse-ink: #f8fafc;
+  --text-ink: #0d0f0c;
+  --text-muted: #4a5146;
+  --text-faint: #6b7366;
+  --text-inverse-ink: #f4f7f2;
 
-  --border-hairline: rgba(15, 23, 42, 0.08);
-  --border-strong: rgba(15, 23, 42, 0.18);
+  --border-hairline: rgba(13, 15, 12, 0.09);
+  --border-strong: rgba(13, 15, 12, 0.22);
 
-  --accent: #2563eb;
-  --accent-ink: #ffffff;
-  --accent-soft: rgba(37, 99, 235, 0.09);
-  --status-live: #059669;
+  --accent: #c5f43b;
+  --accent-ink: #0d0f0c;
+  --accent-text: #456200;
+  --accent-soft: rgba(197, 244, 59, 0.3);
+  --status-live: #16a34a;
 
-  --dot-color: rgba(15, 23, 42, 0.08);
-  --spotlight-color: rgba(37, 99, 235, 0.09);
-  --glass-bg: rgba(255, 255, 255, 0.86);
-  --shadow-card: 0 1px 0 0 rgba(255, 255, 255, 0.9) inset, 0 18px 36px -22px rgba(15, 23, 42, 0.1);
+  --dot-color: rgba(13, 15, 12, 0.085);
+  --grid-line: rgba(13, 15, 12, 0.045);
+  --spotlight-color: rgba(197, 244, 59, 0.22);
+  --glass-bg: rgba(244, 247, 242, 0.84);
+  --shadow-card: 0 1px 0 0 rgba(255, 255, 255, 0.9) inset, 0 18px 36px -22px rgba(13, 15, 12, 0.11);
+
+  --mesh-gradient:
+    radial-gradient(62% 52% at 12% 8%, rgba(197, 244, 59, 0.17) 0%, rgba(197, 244, 59, 0.05) 45%, transparent 74%),
+    radial-gradient(50% 44% at 88% 18%, rgba(197, 244, 59, 0.12) 0%, rgba(226, 242, 186, 0.08) 42%, transparent 72%),
+    radial-gradient(58% 50% at 78% 82%, rgba(197, 244, 59, 0.13) 0%, transparent 70%),
+    radial-gradient(48% 42% at 16% 78%, rgba(208, 224, 198, 0.35) 0%, transparent 72%);
+}
+
+/* Dark Mode — Deep Black (#0D0F0C) + Lime Green (#C5F43B) */
+:root.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #0d0f0c;
+  --bg-surface: #141712;
+  --bg-elevated: #1b2018;
+  --bg-subtle: #242b20;
+  --bg-inverse: #f4f7f2;
+
+  --text-ink: #f4f7f2;
+  --text-muted: #a4aca0;
+  --text-faint: #767e72;
+  --text-inverse-ink: #0d0f0c;
+
+  --border-hairline: rgba(244, 247, 242, 0.1);
+  --border-strong: rgba(244, 247, 242, 0.22);
+
+  --accent: #c5f43b;
+  --accent-ink: #0d0f0c;
+  --accent-text: #c5f43b;
+  --accent-soft: rgba(197, 244, 59, 0.14);
+  --status-live: #4ade80;
+
+  --dot-color: rgba(244, 247, 242, 0.08);
+  --grid-line: rgba(244, 247, 242, 0.04);
+  --spotlight-color: rgba(197, 244, 59, 0.14);
+  --glass-bg: rgba(13, 15, 12, 0.82);
+  --shadow-card: 0 1px 0 0 rgba(255, 255, 255, 0.04) inset, 0 20px 40px -24px rgba(0, 0, 0, 0.65);
+
+  --mesh-gradient:
+    radial-gradient(56% 46% at 14% 10%, rgba(197, 244, 59, 0.07) 0%, rgba(197, 244, 59, 0.02) 45%, transparent 72%),
+    radial-gradient(48% 42% at 88% 22%, rgba(197, 244, 59, 0.055) 0%, transparent 68%),
+    radial-gradient(54% 48% at 76% 84%, rgba(197, 244, 59, 0.05) 0%, transparent 70%),
+    radial-gradient(46% 40% at 18% 82%, rgba(110, 140, 42, 0.06) 0%, transparent 72%);
 }
 
 @layer base {
@@ -108,17 +125,52 @@
     letter-spacing: -0.025em;
   }
 
+  /* Standard browser pointer cursor for all interactive elements */
+  a,
+  button,
+  summary,
+  select,
+  label[for],
+  [role="button"],
+  [role="tab"],
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--accent-text);
     outline-offset: 3px;
     border-radius: 6px;
   }
 }
 
-/* Architectural dot-matrix texture (inspired by editorial studios) */
+/* Global smooth CSS mesh gradient layer */
+.bg-mesh-canvas {
+  background-image: var(--mesh-gradient);
+  background-repeat: no-repeat;
+  background-size: cover;
+  transition: opacity 0.4s ease;
+}
+
+/* Architectural dot-matrix texture */
 .bg-dot-grid {
   background-image: radial-gradient(circle, var(--dot-color) 1px, transparent 1.25px);
   background-size: 22px 22px;
+}
+
+/* Ultra-subtle editorial hairline grid pattern */
+.bg-subtle-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 .bg-glass-nav {
@@ -146,7 +198,7 @@
   letter-spacing: -0.01em;
 }
 
-/* Subtle shiny text sweep (React Bits inspired) */
+/* Subtle shiny text sweep */
 @keyframes shimmer-sweep {
   0% {
     background-position: 180% 0;
@@ -241,15 +293,6 @@
   stroke-dasharray: 320;
   stroke-dashoffset: 0;
   animation: draw-line 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-/* Custom desktop cursor hides default pointer only when enabled */
-@media (pointer: fine) {
-  .custom-cursor-active,
-  .custom-cursor-active a,
-  .custom-cursor-active button {
-    cursor: none !important;
-  }
 }
 
 /* Accessibility: Reduced motion */

@@ -9,7 +9,6 @@ import { useScrollPosition } from '../../hooks/useScrollPosition'
 import { cn } from '../../utils/cn'
 import Container from '../common/Container'
 import SocialIcon from '../common/SocialIcon'
-import ThemeToggle from '../common/ThemeToggle'
 import MagneticButton from '../ui/MagneticButton'
 
 export default function Navbar() {
@@ -65,17 +64,17 @@ export default function Navbar() {
               aria-label={`${PROFILE.navFullName} — Home`}
               className="group inline-flex items-center gap-2.5 rounded-full py-0.5 pr-2"
             >
-              <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-strong bg-surface text-xs font-semibold tracking-wider text-ink transition-colors group-hover:border-accent">
+              <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-strong bg-inverse text-xs font-semibold tracking-wider text-inverse-ink transition-colors group-hover:border-accent">
                 {PROFILE.monogram}
                 <span className="absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5">
-                  <span className="animate-beacon absolute inline-flex h-full w-full rounded-full bg-live opacity-75" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full border-2 border-canvas bg-live" />
+                  <span className="animate-beacon absolute inline-flex h-full w-full rounded-full bg-accent opacity-80" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full border-2 border-canvas bg-accent" />
                 </span>
               </span>
               <div className="flex flex-col leading-none">
                 <span className="whitespace-nowrap text-sm font-semibold tracking-[-0.02em] text-ink">
                   {PROFILE.navNameLead}{' '}
-                  <span className="editorial-italic font-normal text-accent text-base">
+                  <span className="editorial-italic font-normal text-accent-text text-base">
                     {PROFILE.navNameAccent}
                   </span>
                 </span>
@@ -114,8 +113,6 @@ export default function Navbar() {
 
             {/* Right Actions */}
             <div className="flex items-center gap-2">
-              <ThemeToggle />
-
               <div className="hidden lg:block">
                 <MagneticButton to="/contact" variant="primary" size="sm">
                   Start a Project
@@ -166,7 +163,7 @@ export default function Navbar() {
                         <span
                           className={cn(
                             'text-3xl font-medium tracking-[-0.03em] transition-colors',
-                            active ? 'editorial-italic text-accent text-4xl' : 'text-ink group-hover:text-accent',
+                            active ? 'editorial-italic text-accent-text text-4xl' : 'text-ink group-hover:text-accent-text',
                           )}
                         >
                           {item.label}

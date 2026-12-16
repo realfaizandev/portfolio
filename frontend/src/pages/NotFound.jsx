@@ -15,7 +15,7 @@ export default function NotFound() {
       <section className="flex min-h-[68vh] items-center py-16">
         <Container className="text-center">
           <div className="bg-dot-grid mx-auto max-w-2xl rounded-[28px] border border-hairline bg-surface px-6 py-16 sm:px-12">
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
+            <span className="inline-flex rounded-full bg-accent px-3 py-1 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-accent-ink">
               Error 404
             </span>
             <h1 className="editorial-italic mt-2 text-[clamp(4.5rem,16vw,9rem)] leading-none text-ink">

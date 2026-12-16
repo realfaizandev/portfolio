@@ -8,6 +8,7 @@ import ContactCTA from '../sections/ContactCTA'
 import Hero from '../sections/Hero'
 import SelectedWork from '../sections/SelectedWork'
 import SkillsOverview from '../sections/SkillsOverview'
+import TechStack from '../sections/TechStack'
 
 export default function Home() {
   const pageRef = useRef(null)
@@ -27,6 +28,7 @@ export default function Home() {
         <Hero />
         <SelectedWork />
         <SkillsOverview />
+        <TechStack />
         <AboutPreview />
         <ContactCTA />
       </div>

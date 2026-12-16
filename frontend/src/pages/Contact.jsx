@@ -109,7 +109,7 @@ export default function Contact() {
               </div>
               {localTime && (
                 <div className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-elevated px-3.5 py-1.5 text-xs text-muted">
-                  <Clock className="h-3.5 w-3.5 text-accent" />
+                  <Clock className="h-3.5 w-3.5 text-accent-text" />
                   <span>Local studio time: {localTime}</span>
                 </div>
               )}
@@ -117,7 +117,7 @@ export default function Contact() {
 
             <h1 className="text-[clamp(2.4rem,6.4vw,4.7rem)] font-medium leading-[1.03] tracking-[-0.035em] text-ink">
               Let&apos;s start a{' '}
-              <span className="editorial-italic font-normal text-accent">conversation.</span>
+              <span className="editorial-italic font-normal text-accent-text">conversation.</span>
             </h1>
 
             <p className="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
@@ -132,7 +132,7 @@ export default function Contact() {
             <div className="space-y-5 lg:col-span-5">
               <SpotlightCard className="p-6">
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-accent-soft text-accent">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-accent text-accent-ink">
                     <HugeiconsIcon icon={Mail01Icon} size={20} strokeWidth={1.8} />
                   </span>
                   <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-faint">
@@ -142,7 +142,7 @@ export default function Contact() {
 
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="mt-4 inline-flex min-h-[44px] items-center break-all text-xl font-medium tracking-[-0.02em] text-ink transition-colors hover:text-accent sm:text-2xl"
+                  className="mt-4 inline-flex min-h-[44px] items-center break-all text-xl font-medium tracking-[-0.02em] text-ink transition-colors hover:text-accent-text sm:text-2xl"
                 >
                   {PROFILE.email}
                 </a>
@@ -155,7 +155,7 @@ export default function Contact() {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-hairline bg-elevated px-4 text-xs font-medium text-ink transition-colors hover:border-strong hover:text-accent"
+                    className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-hairline bg-elevated px-4 text-xs font-medium text-ink transition-colors hover:border-strong hover:text-accent-text"
                   >
                     {copied ? (
                       <>
@@ -195,7 +195,7 @@ export default function Contact() {
                       className="group flex items-center justify-between gap-4 rounded-2xl border border-hairline bg-surface p-4 transition-colors hover:border-strong hover:bg-elevated"
                     >
                       <div className="flex items-center gap-3.5 min-w-0">
-                        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-hairline bg-elevated text-ink transition-colors group-hover:border-accent group-hover:text-accent">
+                        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-hairline bg-elevated text-ink transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink">
                           <SocialIcon platform={social.platform} className="h-4 w-4" />
                         </span>
                         <div className="min-w-0 space-y-0.5">
@@ -206,7 +206,7 @@ export default function Contact() {
                           <p className="text-xs leading-relaxed text-muted">{social.description}</p>
                         </div>
                       </div>
-                      <ArrowUpRight className="h-4 w-4 shrink-0 text-muted transition-transform duration-300 group-hover:rotate-45 group-hover:text-accent" />
+                      <ArrowUpRight className="h-4 w-4 shrink-0 text-muted transition-transform duration-300 group-hover:rotate-45 group-hover:text-accent-text" />
                     </a>
                   ))}
                 </div>
@@ -226,13 +226,13 @@ export default function Contact() {
                       transition={{ duration: 0.35, ease: EASE_EDITORIAL }}
                       className="flex min-h-[420px] flex-col items-center justify-center space-y-5 text-center"
                     >
-                      <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-accent-soft text-accent">
+                      <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-accent text-accent-ink">
                         <HugeiconsIcon icon={CheckmarkCircle02Icon} size={32} strokeWidth={1.8} />
                       </span>
                       <div className="space-y-2">
                         <h2 className="text-2xl font-medium tracking-[-0.025em] text-ink sm:text-3xl">
                           Message received,{' '}
-                          <span className="editorial-italic text-accent">{form.name}.</span>
+                          <span className="editorial-italic text-accent-text">{form.name}.</span>
                         </h2>
                         <p className="mx-auto max-w-md text-sm leading-relaxed text-muted">
                           Thanks for reaching out regarding <strong>{form.scope}</strong>. I&apos;ll
@@ -279,7 +279,7 @@ export default function Contact() {
                       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div className="space-y-1.5">
                           <label htmlFor="contact-name" className="block text-xs font-medium text-ink">
-                            Your Name <span className="text-accent">*</span>
+                            Your Name <span className="text-accent-text">*</span>
                           </label>
                           <input
                             id="contact-name"
@@ -299,7 +299,7 @@ export default function Contact() {
 
                         <div className="space-y-1.5">
                           <label htmlFor="contact-email" className="block text-xs font-medium text-ink">
-                            Email Address <span className="text-accent">*</span>
+                            Email Address <span className="text-accent-text">*</span>
                           </label>
                           <input
                             id="contact-email"
@@ -373,7 +373,7 @@ export default function Contact() {
                       {/* Project Message */}
                       <div className="space-y-1.5">
                         <label htmlFor="contact-message" className="block text-xs font-medium text-ink">
-                          Project Details <span className="text-accent">*</span>
+                          Project Details <span className="text-accent-text">*</span>
                         </label>
                         <textarea
                           id="contact-message"

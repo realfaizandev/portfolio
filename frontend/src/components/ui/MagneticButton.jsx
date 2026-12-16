@@ -85,7 +85,7 @@ export default function MagneticButton({
   )
 
   const sharedClass = cn(
-    'group inline-flex items-center justify-center rounded-full font-medium transition-colors duration-300 select-none',
+    'group inline-flex cursor-pointer items-center justify-center rounded-full font-medium transition-colors duration-300 select-none',
     !showArrow && (size === 'sm' ? 'px-4' : size === 'lg' ? 'px-7' : 'px-6'),
     variants[variant],
     sizes[size],

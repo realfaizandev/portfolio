@@ -23,8 +23,11 @@ export default function SectionHeader({
       <div className={cn('space-y-3', isCentered ? 'flex flex-col items-center' : 'max-w-2xl')}>
         {(eyebrow || index) && (
           <div className="inline-flex items-center gap-2.5 rounded-full border border-hairline bg-surface px-3.5 py-1.5 text-xs font-medium tracking-wide text-muted">
-            {index && <span className="text-accent font-semibold">{index}</span>}
-            {index && eyebrow && <span className="h-1 w-1 rounded-full bg-strong" aria-hidden="true" />}
+            {index && (
+              <span className="inline-flex items-center justify-center rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold text-accent-ink">
+                {index}
+              </span>
+            )}
             {eyebrow && <span className="uppercase tracking-[0.14em] text-[11px]">{eyebrow}</span>}
           </div>
         )}
@@ -32,7 +35,9 @@ export default function SectionHeader({
         <h2 className="text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-ink sm:text-4xl lg:text-5xl">
           {title}{' '}
           {serifAccent && (
-            <span className="editorial-italic font-normal text-accent sm:text-[1.08em]">{serifAccent}</span>
+            <span className="editorial-italic font-normal text-accent-text sm:text-[1.08em]">
+              {serifAccent}
+            </span>
           )}
         </h2>
 

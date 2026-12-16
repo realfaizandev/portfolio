@@ -8,8 +8,7 @@ export default function ProjectCard({ project, showMetrics = true, className }) 
     <SpotlightCard className={cn('group flex flex-col', className)}>
       <Link
         to={`/work/${project.slug}`}
-        data-cursor="View"
-        className="flex h-full flex-col focus-visible:outline-none"
+        className="flex h-full cursor-pointer flex-col focus-visible:outline-none"
       >
         {/* Framed Visual Thumbnail */}
         <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-hairline bg-elevated">
@@ -30,8 +29,8 @@ export default function ProjectCard({ project, showMetrics = true, className }) 
           />
 
           <div className="absolute left-3.5 right-3.5 top-3.5 flex items-center justify-between gap-2 sm:left-4 sm:right-4 sm:top-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-md">
-              <span className="text-[#5b95ff]">Case {project.id}</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0D0F0C]/80 px-3 py-1 text-[11px] font-medium text-[#F4F7F2] backdrop-blur-md">
+              <span className="text-[#C5F43B]">Case {project.id}</span>
               <span aria-hidden="true" className="opacity-40">·</span>
               <span>{project.year}</span>
             </span>
@@ -47,7 +46,7 @@ export default function ProjectCard({ project, showMetrics = true, className }) 
           <div className="space-y-3">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h3 className="text-xl font-medium tracking-[-0.025em] text-ink transition-colors group-hover:text-accent sm:text-2xl">
+                <h3 className="text-xl font-medium tracking-[-0.025em] text-ink transition-colors group-hover:text-accent-text sm:text-2xl">
                   {project.title}
                 </h3>
                 <p className="mt-0.5 text-xs font-medium text-faint sm:text-sm">

@@ -39,7 +39,7 @@ export default function ContactCTA() {
 
             <h2 className="text-3xl font-medium leading-[1.06] tracking-[-0.03em] text-ink sm:text-5xl lg:text-6xl">
               Let&apos;s build something{' '}
-              <span className="editorial-italic font-normal text-accent">unforgettable.</span>
+              <span className="editorial-italic font-normal text-accent-text">unforgettable.</span>
             </h2>
 
             <p className="mx-auto max-w-xl text-sm leading-relaxed text-muted sm:text-base">
@@ -55,7 +55,7 @@ export default function ContactCTA() {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex min-h-[54px] items-center gap-2.5 rounded-full border border-hairline bg-elevated px-5 text-sm font-medium text-ink transition-colors hover:border-strong hover:text-accent"
+                className="inline-flex min-h-[54px] cursor-pointer items-center gap-2.5 rounded-full border border-hairline bg-elevated px-5 text-sm font-medium text-ink transition-colors hover:border-strong hover:text-accent-text"
               >
                 {copied ? (
                   <>
@@ -104,7 +104,8 @@ export default function ContactCTA() {
             <div className="relative z-20 -mt-6 flex flex-col items-center justify-between gap-3 rounded-2xl border border-strong bg-glass-nav px-5 py-4 shadow-xl sm:flex-row sm:px-6">
               <div className="text-left">
                 <p className="text-sm font-medium text-ink">
-                  Your project is <span className="editorial-italic text-accent text-base">next.</span>
+                  Your project is{' '}
+                  <span className="editorial-italic text-accent-text text-base">next.</span>
                 </p>
                 <p className="text-xs text-muted">Fast async communication · Transparent milestones</p>
               </div>

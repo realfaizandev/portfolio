@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { runHeroEntrance } from '../animations/gsapAnimations'
+import BackgroundShapes from '../components/common/BackgroundShapes'
 import Container from '../components/common/Container'
 import MagneticButton from '../components/ui/MagneticButton'
 import { PROFILE } from '../data/profile'
@@ -20,12 +21,8 @@ export default function Hero() {
 
   return (
     <section ref={heroRef} aria-label="Introduction" className="px-3 pb-10 pt-3 sm:px-5 sm:pb-16 sm:pt-5">
-      <div className="bg-dot-grid relative mx-auto max-w-[1320px] overflow-hidden rounded-[24px] border border-hairline bg-surface/60 sm:rounded-[32px]">
-        {/* Subtle restrained ambient top light wash */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-32 left-1/2 h-72 w-[78%] -translate-x-1/2 rounded-full bg-accent/10 blur-3xl"
-        />
+      <div className="bg-dot-grid relative mx-auto max-w-[1320px] overflow-hidden rounded-[24px] border border-hairline bg-surface/85 sm:rounded-[32px]">
+        <BackgroundShapes variant="hero" />
 
         <Container className="relative z-10 pb-10 pt-10 sm:pb-14 sm:pt-16 lg:pt-20">
           {/* Top Social Proof / Availability Pill Row */}
@@ -42,7 +39,7 @@ export default function Hero() {
             </div>
 
             <div className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-elevated px-3.5 py-1.5 text-xs font-medium">
-              <HugeiconsIcon icon={SparklesIcon} size={14} className="text-accent" />
+              <HugeiconsIcon icon={SparklesIcon} size={14} className="text-accent-text" />
               <span className="shiny-text">{PROFILE.role}</span>
             </div>
           </div>
@@ -58,8 +55,12 @@ export default function Hero() {
               <span className="block overflow-hidden pb-2">
                 <span data-hero-line className="block">
                   web experiences with{' '}
-                  <span className="editorial-italic font-normal text-accent">
-                    editorial precision.
+                  <span className="editorial-italic relative inline-block font-normal text-ink">
+                    <span className="relative z-10">editorial precision.</span>
+                    <span
+                      aria-hidden="true"
+                      className="absolute bottom-1 left-0 right-0 -z-0 h-[0.26em] rounded-full bg-accent/65 dark:bg-accent/35"
+                    />
                   </span>
                 </span>
               </span>
@@ -176,8 +177,7 @@ export default function Hero() {
               <Link
                 key={`${project.slug}-${idx}`}
                 to={`/work/${project.slug}`}
-                data-cursor="Explore"
-                className="group relative block w-[240px] shrink-0 overflow-hidden rounded-2xl border border-hairline bg-surface transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 sm:w-[300px] lg:w-[330px]"
+                className="group relative block w-[240px] shrink-0 cursor-pointer overflow-hidden rounded-2xl border border-hairline bg-surface transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 sm:w-[300px] lg:w-[330px]"
               >
                 <div className="aspect-[16/10] w-full overflow-hidden">
                   <img

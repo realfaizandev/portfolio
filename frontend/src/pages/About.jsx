@@ -66,14 +66,15 @@ export default function About() {
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
               <div className="space-y-6 lg:col-span-7">
                 <div className="inline-flex items-center gap-2 rounded-full border border-hairline bg-surface px-3.5 py-1.5 text-xs font-medium text-muted">
-                  <span className="font-semibold text-accent">About</span>
-                  <span aria-hidden="true" className="h-1 w-1 rounded-full bg-strong" />
+                  <span className="rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold text-accent-ink">
+                    About
+                  </span>
                   <span>{PROFILE.role}</span>
                 </div>
 
                 <h1 className="text-[clamp(2.4rem,6.4vw,4.7rem)] font-medium leading-[1.03] tracking-[-0.035em] text-ink">
                   Designing with restraint, engineering with{' '}
-                  <span className="editorial-italic font-normal text-accent">curiosity.</span>
+                  <span className="editorial-italic font-normal text-accent-text">curiosity.</span>
                 </h1>
 
                 <p className="text-base font-medium leading-relaxed text-ink/95 sm:text-lg">
@@ -112,7 +113,7 @@ export default function About() {
                   </div>
                   <div className="flex items-center justify-between gap-3 px-2 pb-1 pt-3.5 text-xs text-muted">
                     <span className="inline-flex items-center gap-1.5 font-medium text-ink">
-                      <MapPin className="h-3.5 w-3.5 text-accent" />
+                      <MapPin className="h-3.5 w-3.5 text-accent-text" />
                       {PROFILE.location}
                     </span>
                     <span className="inline-flex items-center gap-1.5 text-live">
@@ -142,7 +143,9 @@ export default function About() {
               {PROFILE.philosophy.map((item) => (
                 <div key={item.index} data-gsap-item>
                   <SpotlightCard className="h-full p-6 sm:p-7">
-                    <span className="font-mono text-xs text-accent">{item.index}</span>
+                    <span className="inline-flex rounded-full bg-accent px-2.5 py-0.5 font-mono text-[11px] font-semibold text-accent-ink">
+                      {item.index}
+                    </span>
                     <h3 className="mt-4 text-xl font-medium tracking-[-0.02em] text-ink">
                       {item.title}
                     </h3>
@@ -172,7 +175,7 @@ export default function About() {
                 <div key={step.index} data-gsap-item>
                   <SpotlightCard className="h-full p-6 sm:p-7">
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-hairline bg-elevated text-accent">
+                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-accent text-accent-ink">
                         <HugeiconsIcon icon={step.icon} size={20} strokeWidth={1.7} />
                       </span>
                       <span className="font-mono text-xs text-faint">Step {step.index}</span>
@@ -206,7 +209,7 @@ export default function About() {
                     key={item.period}
                     className="grid grid-cols-1 gap-3 py-6 first:pt-0 last:pb-0 md:grid-cols-12 md:gap-6"
                   >
-                    <div className="font-mono text-xs text-accent md:col-span-3 md:pt-1">
+                    <div className="font-mono text-xs font-semibold text-accent-text md:col-span-3 md:pt-1">
                       {item.period}
                     </div>
                     <div className="space-y-1.5 md:col-span-9">
@@ -246,7 +249,7 @@ export default function About() {
                   <div className="h-full rounded-2xl border border-hairline bg-surface p-5">
                     <div className="flex items-center justify-between">
                       <h3 className="text-sm font-semibold text-ink">{domain.title}</h3>
-                      <span className="font-mono text-[11px] text-accent">{domain.index}</span>
+                      <span className="font-mono text-[11px] font-semibold text-accent-text">{domain.index}</span>
                     </div>
                     <div className="mt-4 flex flex-wrap gap-1.5">
                       {domain.stack.map((tool) => (

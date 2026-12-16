@@ -57,14 +57,15 @@ export default function Skills() {
           <Container>
             <div className="max-w-3xl space-y-4">
               <div className="inline-flex items-center gap-2 rounded-full border border-hairline bg-surface px-3.5 py-1.5 text-xs font-medium text-muted">
-                <span className="font-semibold text-accent">Capabilities</span>
-                <span aria-hidden="true" className="h-1 w-1 rounded-full bg-strong" />
+                <span className="rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold text-accent-ink">
+                  Capabilities
+                </span>
                 <span>6 Dedicated Disciplines</span>
               </div>
 
               <h1 className="text-[clamp(2.4rem,6.4vw,4.7rem)] font-medium leading-[1.03] tracking-[-0.035em] text-ink">
                 Craft, systems &{' '}
-                <span className="editorial-italic font-normal text-accent">technical depth.</span>
+                <span className="editorial-italic font-normal text-accent-text">technical depth.</span>
               </h1>
 
               <p className="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
@@ -86,7 +87,7 @@ export default function Skills() {
                   onClick={() => scrollToDomain(domain.id)}
                   className="inline-flex min-h-[38px] items-center gap-2 rounded-full border border-hairline bg-surface px-3.5 py-1.5 text-xs font-medium text-muted transition-colors hover:border-strong hover:text-ink"
                 >
-                  <span className="font-mono text-[10px] text-accent">{domain.index}</span>
+                  <span className="font-mono text-[10px] font-semibold text-accent-text">{domain.index}</span>
                   <span>{domain.title}</span>
                 </button>
               ))}
@@ -115,7 +116,7 @@ export default function Skills() {
                     {/* Section Top Meta Bar */}
                     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-5">
                       <div className="flex items-center gap-3">
-                        <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-hairline bg-elevated text-accent">
+                        <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-accent text-accent-ink">
                           <HugeiconsIcon icon={IconData} size={20} strokeWidth={1.8} />
                         </span>
                         <div>
@@ -127,7 +128,7 @@ export default function Skills() {
                             className="text-2xl font-medium tracking-[-0.03em] text-ink sm:text-3xl"
                           >
                             {domain.title}{' '}
-                            <span className="editorial-italic font-normal text-accent">
+                            <span className="editorial-italic font-normal text-accent-text">
                               — {domain.editorialAccent}
                             </span>
                           </h2>
@@ -135,7 +136,7 @@ export default function Skills() {
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent">
+                        <span className="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-ink">
                           {domain.focusTag}
                         </span>
                         <span className="rounded-full border border-hairline bg-elevated px-3 py-1 text-xs text-muted">
@@ -176,7 +177,7 @@ export default function Skills() {
                             </span>
                             {domain.deliverables.map((item) => (
                               <span key={item} className="inline-flex items-center gap-1.5 text-xs text-ink">
-                                <Check className="h-3.5 w-3.5 text-accent" />
+                                <Check className="h-3.5 w-3.5 text-accent-text" />
                                 {item}
                               </span>
                             ))}

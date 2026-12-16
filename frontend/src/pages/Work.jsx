@@ -33,14 +33,15 @@ export default function Work() {
           {/* Editorial Page Header */}
           <div className="max-w-3xl space-y-4">
             <div className="inline-flex items-center gap-2 rounded-full border border-hairline bg-surface px-3.5 py-1.5 text-xs font-medium text-muted">
-              <span className="text-accent font-semibold">Archive</span>
-              <span aria-hidden="true" className="h-1 w-1 rounded-full bg-strong" />
+              <span className="rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold text-accent-ink">
+                Archive
+              </span>
               <span>{PROJECTS.length} Case Studies</span>
             </div>
 
             <h1 className="text-[clamp(2.4rem,6.4vw,4.7rem)] font-medium leading-[1.03] tracking-[-0.035em] text-ink">
               Selected projects &{' '}
-              <span className="editorial-italic font-normal text-accent">case studies.</span>
+              <span className="editorial-italic font-normal text-accent-text">case studies.</span>
             </h1>
 
             <p className="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
@@ -148,8 +149,7 @@ export default function Work() {
                   <Link
                     key={project.slug}
                     to={`/work/${project.slug}`}
-                    data-cursor="View"
-                    className="group grid grid-cols-1 items-center gap-5 p-5 transition-colors hover:bg-elevated sm:p-6 lg:grid-cols-12"
+                    className="group grid cursor-pointer grid-cols-1 items-center gap-5 p-5 transition-colors hover:bg-elevated sm:p-6 lg:grid-cols-12"
                   >
                     <div className="flex items-center gap-4 lg:col-span-5">
                       <img
@@ -161,10 +161,10 @@ export default function Work() {
                         className="h-16 w-24 shrink-0 rounded-xl border border-hairline object-cover transition-transform duration-500 group-hover:scale-105 sm:h-20 sm:w-32"
                       />
                       <div>
-                        <span className="font-mono text-[11px] text-accent">
+                        <span className="font-mono text-[11px] font-medium text-accent-text">
                           {project.id} · {project.year}
                         </span>
-                        <h2 className="text-lg font-medium text-ink transition-colors group-hover:text-accent sm:text-xl">
+                        <h2 className="text-lg font-medium text-ink transition-colors group-hover:text-accent-text sm:text-xl">
                           {project.title}
                         </h2>
                         <p className="text-xs text-muted">{project.category}</p>

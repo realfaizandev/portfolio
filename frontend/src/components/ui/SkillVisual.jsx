@@ -36,7 +36,7 @@ function GridSystemVisual() {
             className={cn(
               'rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors',
               showGuides
-                ? 'border-accent bg-accent-soft text-accent'
+                ? 'border-strong bg-accent text-accent-ink'
                 : 'border-hairline bg-surface text-muted hover:text-ink',
             )}
           >
@@ -66,14 +66,14 @@ function GridSystemVisual() {
 
         <div className={cn('relative z-10 transition-all duration-300', density === 'editorial' ? 'space-y-4' : 'space-y-2.5')}>
           <div className="flex items-center justify-between">
-            <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-accent">
+            <span className="rounded-full bg-accent px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-accent-ink">
               Token / Display
             </span>
             <span className="text-[11px] text-faint">clamp(2.4rem, 5vw, 4.5rem)</span>
           </div>
 
           <p className={cn('leading-[1.08] text-ink transition-all duration-300', density === 'editorial' ? 'text-2xl sm:text-3xl' : 'text-lg sm:text-xl')}>
-            Optical harmony meets <span className="editorial-italic text-accent">purposeful hierarchy.</span>
+            Optical harmony meets <span className="editorial-italic text-accent-text">purposeful hierarchy.</span>
           </p>
 
           <div className="grid grid-cols-3 gap-2 pt-1">
@@ -113,7 +113,7 @@ function ComponentTreeVisual() {
               className={cn(
                 'rounded-full border px-2.5 py-1 text-[11px] font-medium capitalize transition-colors',
                 variant === v
-                  ? 'border-accent bg-accent-soft text-accent'
+                  ? 'border-strong bg-accent text-accent-ink'
                   : 'border-hairline bg-surface text-muted hover:text-ink',
               )}
             >
@@ -133,7 +133,7 @@ function ComponentTreeVisual() {
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="rounded-xl border border-hairline bg-canvas p-3.5 text-[11px] leading-relaxed text-muted">
           <div className="mb-2 flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-faint">
-            <SiReact className="h-3.5 w-3.5 text-accent" />
+            <SiReact className="h-3.5 w-3.5 text-accent-text" />
             <span>ProjectCard.jsx</span>
           </div>
           <pre className="overflow-x-auto font-mono text-[11px] text-ink/90">
@@ -221,7 +221,7 @@ function VitalsTelemetryVisual() {
                   strokeDasharray={circ}
                   strokeDashoffset={dashOffset}
                   strokeLinecap="round"
-                  className="text-accent"
+                  className="text-accent-text"
                 />
               </svg>
               <span className="-mt-8 mb-3 text-xs font-semibold text-ink">{m.score}</span>
@@ -243,9 +243,9 @@ function VitalsTelemetryVisual() {
             stroke="currentColor"
             strokeWidth="2"
             strokeLinecap="round"
-            className="animate-draw-line text-accent"
+            className="animate-draw-line text-accent-text"
           />
-          <circle cx="316" cy="6" r="3.5" className="fill-accent" />
+          <circle cx="316" cy="6" r="3.5" className="fill-accent-text" />
         </svg>
       </div>
     </div>
@@ -307,7 +307,7 @@ function MotionLabVisual() {
             className={cn(
               'rounded-full border px-3 py-1 text-[11px] font-medium transition-colors',
               activeCurve === key
-                ? 'border-accent bg-accent-soft text-accent'
+                ? 'border-strong bg-accent text-accent-ink'
                 : 'border-hairline bg-surface text-muted hover:text-ink',
             )}
           >
@@ -319,7 +319,7 @@ function MotionLabVisual() {
       <div className="space-y-3 rounded-xl border border-hairline bg-canvas p-4">
         <div className="flex items-center justify-between text-[11px]">
           <span className="font-mono text-muted">{current.bezier}</span>
-          <svg viewBox="0 0 140 60" className="h-9 w-24 text-accent" aria-hidden="true">
+          <svg viewBox="0 0 140 60" className="h-9 w-24 text-accent-text" aria-hidden="true">
             <path d={current.path} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
           </svg>
         </div>
@@ -364,7 +364,7 @@ function DesignToolkitVisual() {
             className="group flex flex-col justify-between rounded-xl border border-hairline bg-canvas p-3 transition-colors hover:border-strong"
           >
             <div className="flex items-center justify-between">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-surface text-ink transition-colors group-hover:text-accent">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-surface text-ink transition-colors group-hover:bg-accent group-hover:text-accent-ink">
                 {tool.icon}
               </span>
               <kbd className="rounded border border-hairline bg-surface px-1.5 py-0.5 font-mono text-[10px] text-faint">
@@ -400,13 +400,13 @@ function DevHubVisual() {
         <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
           Production Build Ecosystem
         </span>
-        <span className="text-[11px] text-accent">HMR · Modular · Edge</span>
+        <span className="text-[11px] font-medium text-accent-text">HMR · Modular · Edge</span>
       </div>
 
       <div className="relative flex flex-col items-center justify-center gap-4 rounded-xl border border-hairline bg-canvas p-4 sm:p-5">
         <div className="relative flex h-16 w-16 items-center justify-center">
           <div className="animate-orbit-slow absolute inset-0 rounded-full border border-dashed border-accent/50" />
-          <div className="flex h-11 w-11 items-center justify-center rounded-full border border-strong bg-surface text-xs font-semibold tracking-wider text-accent">
+          <div className="flex h-11 w-11 items-center justify-center rounded-full border border-strong bg-inverse text-xs font-semibold tracking-wider text-accent">
             {PROFILE.monogram}
           </div>
         </div>
@@ -417,7 +417,7 @@ function DevHubVisual() {
               key={node.name}
               className="inline-flex items-center gap-2 rounded-full border border-hairline bg-surface px-3.5 py-2 text-xs text-ink transition-colors hover:border-strong"
             >
-              <span className="shrink-0 text-accent">{node.icon}</span>
+              <span className="shrink-0 text-accent-text">{node.icon}</span>
               <span className="whitespace-nowrap text-xs font-medium">{node.name}</span>
             </div>
           ))}

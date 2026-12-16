@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" class="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#08090c" />
+    <meta name="theme-color" content="#F4F7F2" />
     <meta
       name="description"
       content="Faizan Ali — Creative Developer & Design Engineer crafting refined, interactive web experiences, editorial interfaces, and tactile digital products."
@@ -27,23 +27,29 @@
 
     <title>Faizan Ali — Creative Developer & Design Engineer</title>
 
-    <!-- Prevent theme flash before React hydrates -->
+    <!-- Prevent theme flash before React hydrates (Light Mode default, supports light/dark/system) -->
     <script>
       (function () {
         try {
           var stored = localStorage.getItem('portfolio-theme');
-          var theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
+          var pref = stored === 'dark' || stored === 'light' || stored === 'system' ? stored : 'light';
+          var resolved =
+            pref === 'system'
+              ? window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+              : pref;
           var root = document.documentElement;
           root.classList.remove('light', 'dark');
-          root.classList.add(theme);
-          root.setAttribute('data-theme', theme);
+          root.classList.add(resolved);
+          root.setAttribute('data-theme', resolved);
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', theme === 'dark' ? '#08090c' : '#f8fafc');
+          if (meta) meta.setAttribute('content', resolved === 'dark' ? '#0D0F0C' : '#F4F7F2');
         } catch (e) {}
       })();
     </script>
   </head>
-  <body class="antialiased selection:bg-accent/25 selection:text-ink">
+  <body class="antialiased selection:bg-accent/40 selection:text-[#0D0F0C]">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
