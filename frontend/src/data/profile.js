@@ -3,7 +3,7 @@ import studioPortrait from '../assets/images/studio-portrait.jpg'
 export const PROFILE = {
   firstName: 'Faizan',
   lastName: 'Ali',
-  fullName: 'Faizan Ali',
+  fullName: 'Syed Faizan Ali',
   navNameLead: 'Faizan Ali',
   navNameAccent: 'Bukhari',
   navFullName: 'Faizan Ali Bukhari',
