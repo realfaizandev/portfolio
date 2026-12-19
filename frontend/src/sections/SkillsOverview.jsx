@@ -1,11 +1,3 @@
-import {
-  CodeIcon,
-  Compass01Icon,
-  CpuIcon,
-  Layers01Icon,
-  PaintBoardIcon,
-  SparklesIcon,
-} from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Check, ChevronDown } from 'lucide-react'
@@ -17,15 +9,7 @@ import SectionHeader from '../components/common/SectionHeader'
 import MagneticButton from '../components/ui/MagneticButton'
 import { SKILL_DOMAINS } from '../data/skills'
 import { cn } from '../utils/cn'
-
-const DOMAIN_ICONS = {
-  'ui-ux-design': PaintBoardIcon,
-  'frontend-development': CodeIcon,
-  'web-development': CpuIcon,
-  'creative-development': SparklesIcon,
-  'design-tools': Layers01Icon,
-  'development-tools': Compass01Icon,
-}
+import { getDomainIcon } from '../utils/skillIcons'
 
 export default function SkillsOverview() {
   // Default compact state: nothing expanded until hovered (desktop) or tapped (mobile)
@@ -58,7 +42,7 @@ export default function SkillsOverview() {
         <div className="mt-10 space-y-3 lg:hidden" data-gsap-reveal>
           {SKILL_DOMAINS.map((domain) => {
             const isOpen = mobileOpenId === domain.id
-            const IconData = DOMAIN_ICONS[domain.id]
+            const IconData = getDomainIcon(domain.id)
             return (
               <div
                 key={domain.id}
@@ -170,7 +154,7 @@ export default function SkillsOverview() {
           {SKILL_DOMAINS.map((domain) => {
             const isExpanded = hoveredId === domain.id
             const isCompressed = hoveredId !== null && !isExpanded
-            const IconData = DOMAIN_ICONS[domain.id]
+            const IconData = getDomainIcon(domain.id)
 
             return (
               <motion.article

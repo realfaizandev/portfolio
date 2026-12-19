@@ -1,11 +1,3 @@
-import {
-  CodeIcon,
-  Compass01Icon,
-  CpuIcon,
-  Layers01Icon,
-  PaintBoardIcon,
-  SparklesIcon,
-} from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Check } from 'lucide-react'
 import { useEffect, useRef } from 'react'
@@ -19,15 +11,7 @@ import { SKILL_DOMAINS } from '../data/skills'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import ContactCTA from '../sections/ContactCTA'
 import { cn } from '../utils/cn'
-
-const DOMAIN_ICONS = {
-  'ui-ux-design': PaintBoardIcon,
-  'frontend-development': CodeIcon,
-  'web-development': CpuIcon,
-  'creative-development': SparklesIcon,
-  'design-tools': Layers01Icon,
-  'development-tools': Compass01Icon,
-}
+import { getDomainIcon } from '../utils/skillIcons'
 
 export default function Skills() {
   const pageRef = useRef(null)
@@ -98,7 +82,7 @@ export default function Skills() {
         {/* 6 Dedicated Full-Width Skill Sections */}
         <div className="space-y-10 pb-8 sm:space-y-14 lg:space-y-16">
           {SKILL_DOMAINS.map((domain, idx) => {
-            const IconData = DOMAIN_ICONS[domain.id]
+            const IconData = getDomainIcon(domain.id)
             const reverseDesktop = idx % 2 === 1
 
             return (
